@@ -7,6 +7,8 @@ import Users from "./Admin/Users.jsx";
 import Dev from "./Dev.jsx";
 import UserForm from "./Admin/UserForm.jsx";
 //333 Role related components needed here
+import Roles from "./Admin/Roles.jsx";
+import RoleForm from "./Admin/RoleForm.jsx";
 import Teacher from "./Teacher.jsx";
 //444 Course related component needed here
 //555 Course related component needed here */
@@ -22,7 +24,7 @@ import Home from "./components/home.jsx";
 //import SignUpForm from "./Auth/SignUpForm.jsx";
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { AppContext } from "./Auth/AuthContext.jsx";
 
 export default function App() {
@@ -53,6 +55,7 @@ export default function App() {
     return roleFound;
   }
 
+  const { roleId } = useParams();
   return (
     <AppContext.Provider
       value={{
@@ -87,8 +90,12 @@ export default function App() {
                 <Route path="users" element={<Users />}></Route>
                 <Route path="users/new" element={<UserForm />} />
                 <Route path="users/:uid/edit" element={<UserForm />} />
-
-                {/* //333 Add role related routing here */}
+                <Route path="roles" element={<Roles />} />
+                <Route path="roles/new" element={<RoleForm />} />
+                <Route
+                  path="/admin/roles/:roleId/edit"
+                  element={<RoleForm />}
+                />
               </Route>
 
               {/* //444 Routing for course related components needed here */}
