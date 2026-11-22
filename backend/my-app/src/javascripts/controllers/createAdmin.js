@@ -1,5 +1,6 @@
 import { Role } from "../models/role.js";
 import { User } from "../models/user.js";
+import { Course } from "../models/course.js";
 
 export const createAdmin = (req, res, next) => {
   const seedDB = async () => {
@@ -9,6 +10,7 @@ export const createAdmin = (req, res, next) => {
       // in 5 one could use await Course.remove({})
       await User.deleteMany({});
       await Role.deleteMany({});
+      await Course.deleteMany({});
 
       let role1 = new Role();
       role1.name = "admin";
@@ -58,7 +60,10 @@ export const createAdmin = (req, res, next) => {
       user4.roles.push(role3);
       await user4.save();
 
-      //444 -- add a course titled "WEB 3430" that is taught by Peter here.
+      let course1 = new Course();
+      course1.courseName = "WEB 3430";
+      course1.teacher = user2._id;
+      await course1.save();
 
       res.status(200).json({ success: true, message: "DB Seeded...." });
     } catch (err) {

@@ -10,7 +10,10 @@ import UserForm from "./Admin/UserForm.jsx";
 import Roles from "./Admin/Roles.jsx";
 import RoleForm from "./Admin/RoleForm.jsx";
 import Teacher from "./Teacher.jsx";
+
+import CourseList from "./Teacher/Courses.jsx";
 //444 Course related component needed here
+
 //555 Course related component needed here */
 import Other from "./Other.jsx";
 import Nav from "./components/Nav.jsx";
@@ -38,7 +41,6 @@ export default function App() {
   // roles is the list of all available roles in the DB (not the logged in user's roles which are in profile)
   let [roles, setRoles] = useState([]);
   // courses is the list of courses that belong to the logged in teacher
-  let [courses, setCourses] = useState([]);
   // users who have the role student
   let [students, setStudents] = useState([]);
 
@@ -68,8 +70,6 @@ export default function App() {
         hasRole,
         profile,
         setProfile,
-        courses,
-        setCourses,
         students,
         setStudents,
       }}
@@ -98,7 +98,8 @@ export default function App() {
                 />
               </Route>
 
-              {/* //444 Routing for course related components needed here */}
+              <Route path="/courses" element={<CourseList />} />
+
               {/* //555 Routing for courseform neede here */}
 
               <Route path="/other" element={<Other />}></Route>

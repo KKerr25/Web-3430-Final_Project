@@ -131,12 +131,17 @@ export function configureRoutes(app) {
   );
 
   // ----- Teacher routes (must be authenticated + teacher) -----
-  //444 route needed here to populate course list
+  router.get(
+    "/api/courses",
+    ensureAuthenticated,
+    requireRole("teacher"),
+    allTeachersCoursesAPI,
+  );
   //555 3 additional course related routes needed here  */
   router.get(
     "/api/students",
     ensureAuthenticated,
-    requireRole("teacher"),
+    ///requireRole("teacher"),
     allUsersWhoAreStudentsAPI,
   );
 
