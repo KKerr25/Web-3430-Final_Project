@@ -24,6 +24,8 @@ import SignInForm from "./Auth/SignInForm.jsx";
 import SignOutForm from "./Auth/SignOut.jsx";
 import SignUpForm from "./Auth/SignUpForm.jsx";
 import Home from "./components/home.jsx";
+import CourseForm from "./Teacher/CourseForm.jsx";
+
 //import SignUpForm from "./Auth/SignUpForm.jsx";
 import { ToastContainer } from "react-toastify";
 import { toast } from "react-toastify";
@@ -99,6 +101,8 @@ export default function App() {
               </Route>
 
               <Route path="/courses" element={<CourseList />} />
+              <Route path="/courses/create" element={<CourseForm />} />
+              <Route path="/courses/:courseId/edit" element={<CourseForm />} />
 
               {/* //555 Routing for courseform neede here */}
 

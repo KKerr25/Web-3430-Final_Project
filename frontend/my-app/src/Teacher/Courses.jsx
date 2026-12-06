@@ -1,11 +1,12 @@
 import { useState, useEffect, useContext } from "react";
 import { AppContext } from "../Auth/AuthContext.jsx";
-import "../stylesheets/Users.css";
+import "../stylesheets/Courses.css";
 import { Link, useNavigate } from "react-router-dom";
 
 const CourseList = () => {
   let { authenticated } = useContext(AppContext);
   const [courses, setCourses] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getCourses = async () => {
@@ -24,13 +25,45 @@ const CourseList = () => {
     }
   }, [authenticated]);
 
+  const deleteMe = (param) => {
+    const url = `/api/courses/${param}`;
+
+    fetch(url, {
+      method: "DELETE",
+      credentials: "same-origin",
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to delete course");
+        }
+        return response.json();
+      })
+      .then((resp) => {
+        if (resp.success === false) {
+          navigate("/errorapi");
+        } else {
+          setCourses((previousCourses) =>
+            previousCourses.filter((course) => course._id !== param),
+          );
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        navigate("/errorapi");
+      });
+  };
+
   return (
     <div className="react-stuff users-component table-responsive">
       <div className="table-header1 text-start">
         <h1>Courses</h1>
       </div>
 
-      <button className="btn btn-primary">Create Course</button>
+      <button className="btn btn-primary create-button">
+        <Link to="/courses/create" state={{ is_new: true }}>
+          Create Course
+        </Link>
+      </button>
 
       <table className="table">
         <thead>
@@ -46,10 +79,20 @@ const CourseList = () => {
               <td>{course._id}</td>
               <td>{course.courseName}</td>
               <td>
-                <Link>Edit</Link>
+                <Link
+                  to={`/courses/${course._id}/edit`}
+                  state={{ is_new: false }}
+                >
+                  Edit
+                </Link>
               </td>
               <td>
-                <Link>Delete</Link>
+                <button
+                  className="btn btn-sm btn-outline-danger"
+                  onClick={() => deleteMe(course._id)}
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           ))}

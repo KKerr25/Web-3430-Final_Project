@@ -13,6 +13,7 @@ import {
   updateCourseAPI,
   deleteCourseAPI,
   createCourseAPI,
+  getCourseAPI,
 } from "../controllers/courses.js";
 import {
   createRoleAPI,
@@ -137,12 +138,23 @@ export function configureRoutes(app) {
     requireRole("teacher"),
     allTeachersCoursesAPI,
   );
-  //555 3 additional course related routes needed here  */
+  router.post("/api/courses", ensureAuthenticated, createCourseAPI);
+
+  router.put("/api/courses/:id", ensureAuthenticated, updateCourseAPI);
+
+  router.delete("/api/courses/:id", ensureAuthenticated, deleteCourseAPI);
   router.get(
     "/api/students",
     ensureAuthenticated,
     ///requireRole("teacher"),
     allUsersWhoAreStudentsAPI,
+  );
+
+  router.get(
+    "/api/courses/:id",
+    ensureAuthenticated,
+    requireRole("teacher"),
+    getCourseAPI,
   );
 
   // ----- Any authenticated user -----
