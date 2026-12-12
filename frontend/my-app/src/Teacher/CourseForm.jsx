@@ -41,6 +41,12 @@ export default function CourseForm() {
         reset({
           name: course.courseName,
         });
+
+        setSelectedStudents(
+          (course.students || []).map((student) =>
+            typeof student === "string" ? student : student._id,
+          ),
+        );
       } catch (error) {
         console.error("Error fetching course:", error);
       }
